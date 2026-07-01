@@ -1,0 +1,70 @@
+# Для запуска данных скриптов рекомендуется создать отдельное окружение
+# ввиду трудности сочетания всех библиотек одновременно.
+
+# ============================================================
+# Python 3.8.x
+# Проверено на Python 3.8.20
+# ============================================================
+
+
+# --------------------
+# Windows
+#
+# Библиотека spaCy содержит зависимости с C/C++ расширениями.
+# При установке через pip на Windows требуется установленный Microsoft C++ Build Tools (со средствами сборки MSVC 14+).
+# https://visualstudio.microsoft.com/visual-cpp-build-tools
+#
+# Альтернативный вариант: использование менеджера пакетов conda.
+# --------------------
+
+
+# --------------------
+# Основные библиотеки
+# --------------------
+pymorphy2==0.9.1
+natasha==1.6.0
+spacy==3.5.4
+stanza==1.9.2
+deeppavlov==1.7.0
+
+
+# --------------------
+# Установка моделей
+# --------------------
+
+# spaCy:
+# python -m spacy download ru_core_news_sm   (~15 MB)
+# python -m spacy download ru_core_news_md   (~42 MB)
+# python -m spacy download ru_core_news_lg   (~513 MB)
+
+# Stanza:
+# python -c "import stanza; stanza.download('ru')"   (~640 MB)
+
+# DeepPavlov (BERT-модель):
+# python -c "import nltk; nltk.download('punkt'); nltk.download('punkt_tab')"
+# python -m deeppavlov install morpho_ru_syntagrus_bert   (~1.5 GB)
+# from deeppavlov import build_model
+# model = build_model("morpho_ru_syntagrus_bert", download=True, install=True)
+
+
+# --------------------
+# Ручная установка DeepPavlov
+# --------------------
+# Если при выполнении build_model не удаётся скачать необходимые файлы,
+# то необходимо вручную скачать, распаковать два архива
+# - http://files.deeppavlov.ai/deeppavlov_data/syntax_parsing/morpho_ru_syntagrus_torch_bert.tar.gz
+# - http://files.deeppavlov.ai/deeppavlov_data/morpho_tagger/UD2.3/ru_syntagrus.tar.gz
+# и соблюсти следующую структуру:
+#
+# ~/.deeppavlov/models/morpho_ru_syntagrus_torch_bert/
+# ├── model.pth.tar
+# └── tag.dict
+#
+# ~/.deeppavlov/downloads/UD2.3_source/ru_syntagrus/
+# ├── ru_syntagrus-ud-dev.conllu
+# ├── ru_syntagrus-ud-test.conllu
+# └── ru_syntagrus-ud-train.conllu
+#
+# После этого:
+# model = build_model("morpho_ru_syntagrus_bert")
+# (без параметров download и install)
